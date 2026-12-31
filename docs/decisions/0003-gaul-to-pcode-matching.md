@@ -53,8 +53,8 @@ runs with the old and new files led to these changes:
 
 - ADM2 exclusions: add AGO (161 → 326 ADM2; "Luau" → "Léua") and PAK (160 districts → 32
   divisions; "Khairpur" → "Mirpur Khas").
-- `changed_pcodes`: ADM1 p-codes of AGO.013 and AGO.018, and ADM2 p-codes of 4 KHM districts, are
-  left blank, as at least 25% of the area of the unit changed after GAUL's boundaries.
+- `changed_pcodes`: ADM1 p-codes of AGO.013 and AGO.018, and ADM2 p-codes of 4 KHM districts and 23
+  COD territories and cities, are left blank, as at least 25% of the area of the unit changed after GAUL's boundaries.
 - `admin_fuzzy_dont`: add units that are split in COD: AGO "Cuando Cubango", NAM "Kabbe",
   "Karasburg", "Ondangwa" and "Opuwo", TZA "Arumeru".
 - Parent codes in `admin_name_mappings` keys must be in the new format. Old p-codes as values
