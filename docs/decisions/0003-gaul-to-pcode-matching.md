@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-10-20
+Accepted — 2026-10-20. Updated 2026-12-31 for the new global p-codes format (see Update).
 
 ## Context
 
@@ -45,3 +45,20 @@ with at least one p-code.
 - New fuzzy matches appear in the run log (`Matching (fuzzy)`) and should be spot-checked when
   FAO adds countries.
 - The exclusion list needs revisiting when a COD or GAUL boundary set is updated.
+
+## Update: new global p-codes format (2026-12-31)
+
+The new global p-codes (e.g. `AFG.001.001`) also update some COD admin structures. Comparing full
+runs with the old and new files led to these changes:
+
+- ADM2 exclusions: add AGO (161 → 326 ADM2; "Luau" → "Léua") and PAK (160 districts → 32
+  divisions; "Khairpur" → "Mirpur Khas").
+- `changed_pcodes`: ADM1 p-codes of AGO.013 and AGO.018, and ADM2 p-codes of 4 KHM districts and 23
+  COD territories and cities, are left blank, as at least 25% of the area of the unit changed after GAUL's boundaries.
+- `admin_fuzzy_dont`: add units that are split in COD: AGO "Cuando Cubango", NAM "Kabbe",
+  "Karasburg", "Ondangwa" and "Opuwo", TZA "Arumeru".
+- Parent codes in `admin_name_mappings` keys must be in the new format. Old p-codes as values
+  still work.
+
+TZA is now in the global p-codes: all 31 ADM1 match, but some ADM2 don't, e.g. "Kigamboni" and
+waterbodies.

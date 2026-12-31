@@ -196,11 +196,16 @@ class Pipeline:
         admin1.output_errors()
         admin2.output_errors()
 
+        changed_pcodes = self._configuration["changed_pcodes"]
         for level in ("adm1", "adm2"):
             for row in level_data[level]:
                 row["admin1_pcode"] = gaul1_to_pcode[row["gaul1_code"]]
                 if level == "adm2":
                     row["admin2_pcode"] = gaul2_to_pcode[row["gaul2_code"]]
+                # The ADM1 of a changed ADM2 is kept
+                pcode_field = "admin2_pcode" if level == "adm2" else "admin1_pcode"
+                if row[pcode_field] in changed_pcodes:
+                    row[pcode_field] = None
 
     @staticmethod
     def _get_headers(row: dict) -> list[str]:
