@@ -22,10 +22,23 @@ drop_fields:
   - disp_en
 
 # GAUL 2024 and COD admin structures diverge in these countries so name matching gives wrong
-# p-codes eg. BDI GAUL has 18 ADM1 vs 5 in COD and "Mugamba" fuzzy matches "Makamba"
+# p-codes eg. BDI GAUL has 18 ADM1 vs 5 in COD and "Mugamba" fuzzy matches "Makamba". COD ADM2
+# are 326 municipalities in AGO after a reform that GAUL predates and 32 divisions, not districts,
+# in PAK
 pcode_exclude:
   adm1: [BDI, BFA, CAF, MDG, MLI, MMR, VNM]
-  adm2: [BDI, BFA, CAF, HTI, MDG, MLI, MMR]
+  adm2: [AGO, BDI, BFA, CAF, HTI, MDG, MLI, MMR, PAK]
+# Units in the global p-codes whose boundaries differ clearly from those that GAUL 2024
+# uses: at least 25% of the old unit is now in other units or at least 25% of the current
+# unit was in other units. P-codes are left blank for these. Units that changed less or are
+# not known to have changed keep their p-codes
+changed_pcodes:
+  - "AGO.013"  # Luanda
+  - "AGO.018"  # Moxico
+  - "KHM.006.001"
+  - "KHM.012.001"
+  - "KHM.012.009"
+  - "KHM.018.001"
 # Names that fail to match or fuzzy match incorrectly eg. CMR "Ouest" fuzzy matches "East"
 # Separate per level as AdminLevel raises KeyError on a p-code from another level
 admin_name_mappings:
@@ -38,11 +51,17 @@ admin_name_mappings:
     "CMR|Sud-Ouest": "CM010"
     "HTI|Sud": "HT07"
   adm2:
-    "BD20|Chittagong": "BD2015"
+    "BGD.002|Chittagong": "BGD.002.004"
     "PHL|Samar": "PH08060"
-# Maguindanao split into PH19087 Maguindanao del Norte and PH19088 Maguindanao del Sur
+# GAUL units that are split in COD
 admin_fuzzy_dont:
-  - "PHL|maguindanao"
+  - "AGO|cuando cubango" # AGO.005 Cuando and AGO.006 Cubango
+  - "NAM|kabbe" # NAM.014.002 Kabbe North and NAM.014.003 Kabbe South
+  - "NAM|karasburg" # NAM.003.002 Karasburg East and NAM.003.003 Karasburg West
+  - "NAM|ondangwa" # NAM.011.005 Ondangwa Rural and NAM.011.006 Ondangwa Urban
+  - "NAM|opuwo" # NAM.007.004 Opuwo Rural and NAM.007.005 Opuwo Urban
+  - "PHL|maguindanao" # Maguindanao del Norte and Maguindanao del Sur
+  - "TZA|arumeru" # TZA.002.002 Meru and TZA.002.006 Arusha
 
 dataset_name: "fao-eve-flood-exposure"
 dataset_title: "FAO EVE Flood Exposure"
